@@ -5,4 +5,6 @@ export enum QUERY_KEY {
   'AccountCloud' = 'AccountCloud',
   'Finance' = 'Finance',
   'FinanceRemaining' = 'FinanceRemaining',
+  'EconomyDiscussion' = 'EconomyDiscussion',
+  'EconomyKnowledge' = 'EconomyKnowledge',
 }

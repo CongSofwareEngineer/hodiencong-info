@@ -402,7 +402,8 @@
       "skills": "Skills",
       "projects": "Projects",
       "contact": "Contact",
-      "cv": "Download CV"
+      "cv": "Download CV",
+      "economy": "Economy"
     },
     "hero": {
       "eyebrow": "Now showing · Portfolio {year}",
@@ -656,6 +657,79 @@
       "socialTitle": "Social",
       "theEnd": "The End?",
       "theEndDes": "Not yet — the best scene is the one we build together."
+    }
+  },
+  "economy": {
+    "meta": {
+      "title": "Economy | Discussion & Knowledge",
+      "description": "An economy desk: an open discussion board and a knowledge library, synced straight from Google Sheets and Google Docs."
+    },
+    "hero": {
+      "title": "Economy"
+    },
+    "tabs": {
+      "discussion": "Discussion",
+      "knowledge": "Knowledge"
+    },
+    "common": {
+      "refresh": "Refresh",
+      "refreshing": "Refreshing...",
+      "add": "Add new",
+      "edit": "Edit",
+      "delete": "Delete",
+      "save": "Save",
+      "cancel": "Cancel",
+      "saving": "Saving...",
+      "deleting": "Deleting...",
+      "search": "Search",
+      "retry": "Try again",
+      "loading": "Syncing data...",
+      "error": "Could not load the data",
+      "all": "All",
+      "required": "Please fill in {field}",
+      "confirmTitle": "Confirm delete",
+      "confirmDelete": "This will be removed from the source file on Google. Are you sure?",
+      "notConfigured": "The Google service account is not configured on the server yet, so the files cannot be read. Set GOOGLE_SERVICE_ACCOUNT_EMAIL and GOOGLE_PRIVATE_KEY, then share both files with that email as Editor.",
+      "createdSuccess": "Added successfully",
+      "updatedSuccess": "Updated successfully",
+      "deletedSuccess": "Deleted successfully",
+      "syncedFrom": "Source",
+      "range": "{from}–{to} of {total}",
+      "prev": "Previous",
+      "next": "Next",
+      "actions": "Actions",
+      "detail": "Details",
+      "noValue": "—",
+      "expand": "Show details",
+      "collapseRow": "Hide details"
+    },
+    "discussion": {
+      "searchPlaceholder": "Search by topic, content, author...",
+      "count": "{count} topics",
+      "countFiltered": "{count}/{total} topics",
+      "empty": "No topic yet. Start with a question of your own.",
+      "emptyFiltered": "No topic matches the current filter.",
+      "newTitle": "New topic",
+      "editTitle": "Edit topic",
+      "row": "Row {row}",
+      "noColumns": "The sheet has no header row yet. The default columns are created with your first topic."
+    },
+    "knowledge": {
+      "toc": "Contents",
+      "count": "{count} sections",
+      "empty": "The document has no section yet. Add the first one to get started.",
+      "newTitle": "New knowledge section",
+      "editTitle": "Edit knowledge section",
+      "titleLabel": "Section title",
+      "titlePlaceholder": "For example: What inflation is",
+      "bodyLabel": "Body",
+      "bodyPlaceholder": "One line per paragraph. Start a line with \"- \" to make a bullet.",
+      "bodyHint": "One line becomes one paragraph. Lines starting with \"- \" become bullet points.",
+      "levelLabel": "Heading level",
+      "level1": "Level 1 (main section)",
+      "level2": "Level 2 (sub section)",
+      "conflict": "Somebody just edited the document. Refresh and try again.",
+      "readingTime": "About {minutes} min read"
     }
   }
 }

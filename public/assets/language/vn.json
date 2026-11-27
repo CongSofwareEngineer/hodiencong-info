@@ -378,7 +378,8 @@
       "skills": "Kỹ năng",
       "projects": "Dự án",
       "contact": "Liên hệ",
-      "cv": "Tải CV"
+      "cv": "Tải CV",
+      "economy": "Kinh tế"
     },
     "hero": {
       "eyebrow": "Đang công chiếu · Portfolio {year}",
@@ -632,6 +633,79 @@
       "socialTitle": "Mạng xã hội",
       "theEnd": "Hết phim?",
       "theEndDes": "Chưa đâu — cảnh hay nhất là cảnh chúng ta cùng xây dựng."
+    }
+  },
+  "economy": {
+    "meta": {
+      "title": "Kinh tế | Thảo luận & Kiến thức",
+      "description": "Không gian kinh tế: thảo luận mở và thư viện kiến thức, đồng bộ trực tiếp từ Google Sheets và Google Docs."
+    },
+    "hero": {
+      "title": "Kinh tế"
+    },
+    "tabs": {
+      "discussion": "Thảo luận",
+      "knowledge": "Kiến thức"
+    },
+    "common": {
+      "refresh": "Tải lại",
+      "refreshing": "Đang tải...",
+      "add": "Thêm mới",
+      "edit": "Sửa",
+      "delete": "Xoá",
+      "save": "Lưu",
+      "cancel": "Huỷ",
+      "saving": "Đang lưu...",
+      "deleting": "Đang xoá...",
+      "search": "Tìm kiếm",
+      "retry": "Thử lại",
+      "loading": "Đang đồng bộ dữ liệu...",
+      "error": "Không tải được dữ liệu",
+      "all": "Tất cả",
+      "required": "Vui lòng nhập {field}",
+      "confirmTitle": "Xác nhận xoá",
+      "confirmDelete": "Mục này sẽ bị xoá khỏi file gốc trên Google. Bạn chắc chắn?",
+      "notConfigured": "Chưa cấu hình Google service account trên server nên chưa đọc được file. Thêm GOOGLE_SERVICE_ACCOUNT_EMAIL và GOOGLE_PRIVATE_KEY, rồi chia sẻ 2 file cho email đó với quyền Editor.",
+      "createdSuccess": "Đã thêm thành công",
+      "updatedSuccess": "Đã cập nhật thành công",
+      "deletedSuccess": "Đã xoá thành công",
+      "syncedFrom": "Nguồn dữ liệu",
+      "range": "{from}–{to} trên {total}",
+      "prev": "Trước",
+      "next": "Sau",
+      "actions": "Thao tác",
+      "detail": "Chi tiết",
+      "noValue": "—",
+      "expand": "Mở chi tiết",
+      "collapseRow": "Thu gọn chi tiết"
+    },
+    "discussion": {
+      "searchPlaceholder": "Tìm theo chủ đề, nội dung, người đăng...",
+      "count": "{count} chủ đề",
+      "countFiltered": "{count}/{total} chủ đề",
+      "empty": "Chưa có chủ đề nào. Bắt đầu bằng một câu hỏi của bạn.",
+      "emptyFiltered": "Không có chủ đề nào khớp với bộ lọc.",
+      "newTitle": "Chủ đề mới",
+      "editTitle": "Sửa chủ đề",
+      "row": "Dòng {row}",
+      "noColumns": "Sheet chưa có dòng tiêu đề. Khi bạn thêm chủ đề đầu tiên, hệ thống sẽ tự tạo các cột mặc định."
+    },
+    "knowledge": {
+      "toc": "Mục lục",
+      "count": "{count} mục",
+      "empty": "Tài liệu chưa có mục nào. Thêm mục đầu tiên để bắt đầu.",
+      "newTitle": "Mục kiến thức mới",
+      "editTitle": "Sửa mục kiến thức",
+      "titleLabel": "Tiêu đề mục",
+      "titlePlaceholder": "Ví dụ: Lạm phát là gì",
+      "bodyLabel": "Nội dung",
+      "bodyPlaceholder": "Mỗi dòng là một đoạn. Bắt đầu dòng bằng \"- \" để tạo gạch đầu dòng.",
+      "bodyHint": "Mỗi dòng là một đoạn văn. Dòng bắt đầu bằng \"- \" sẽ thành danh sách gạch đầu dòng.",
+      "levelLabel": "Cấp tiêu đề",
+      "level1": "Cấp 1 (mục lớn)",
+      "level2": "Cấp 2 (mục con)",
+      "conflict": "Tài liệu vừa được người khác sửa. Hãy tải lại rồi thử lại.",
+      "readingTime": "Đọc khoảng {minutes} phút"
     }
   }
 }

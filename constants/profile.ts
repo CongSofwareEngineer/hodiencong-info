@@ -12,7 +12,7 @@ export const getYearsExperience = () => {
   return new Date().getFullYear() - new Date(PROFILE.startCareer).getUTCFullYear()
 }
 
-export const PORTFOLIO_ROUTES = ['/', '/about', '/journey', '/skills', '/projects', '/contact']
+export const PORTFOLIO_ROUTES = ['/', '/about', '/journey', '/skills', '/projects', '/contact', '/economy']
 
 export const NAV_ROUTES = [
   { key: 'home', link: '/' },
@@ -20,6 +20,7 @@ export const NAV_ROUTES = [
   { key: 'journey', link: '/journey' },
   { key: 'skills', link: '/skills' },
   { key: 'projects', link: '/projects' },
+  // { key: 'economy', link: '/economy' },
   { key: 'contact', link: '/contact' },
 ] as const
 
