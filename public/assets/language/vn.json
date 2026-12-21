@@ -25,7 +25,8 @@
     "confirm": "Xác nhận"
   },
   "text": {
-    "content": "Nội dung"
+    "content": "Nội dung",
+    "copied": "Đã sao chép"
   },
   "placeholder": {
     "professionalSkill": "Kỹ năng chuyên môn",
@@ -42,7 +43,10 @@
     "enterLinkFace": "Nhập link facebook của bạn (không bắt buộc)",
     "enterGmail": "Nhập gmail (không bắt buộc)",
     "enterPassWord": "Nhập mật khẩu",
-    "enterAddress": "Nhập địa chỉ nhà (shipper ship hàng)"
+    "enterAddress": "Nhập địa chỉ nhà (shipper ship hàng)",
+    "address": "Địa chỉ",
+    "calendly": "Calendly",
+    "viewDetail": "Xem chi tiết"
   },
   "warning": {
     "passAgain": "Mật khẩu nhập lại không đúng",
@@ -186,13 +190,21 @@
     "project": {
       "title": "Dự án nổi bật",
       "subTitle": "Portfolio & Dự án",
-      "des": "Tổng hợp các dự án tiêu biểu mà tôi đã tham gia phát triển, từ web applications đến mobile apps và API services."
+      "des": "Tổng hợp các dự án tiêu biểu mà tôi đã tham gia phát triển, từ web applications đến mobile apps và API services.",
+      "mainFeature": "Tính năng chính",
+      "techStack": "Công nghệ sử dụng"
     },
     "contactMe": {
       "sendMessage": "Gửi tin nhắn",
       "reply": "Tôi cam kết phản hồi trong vòng 24 giờ",
       "subTitle": "Cùng nhau tạo nên điều tuyệt vời",
-      "des": "Bạn có ý tưởng tuyệt vời? Hãy chia sẻ với tôi! Tôi sẵn sàng đồng hành cùng bạn biến ý tưởng thành hiện thực."
+      "des": "Bạn có ý tưởng tuyệt vời? Hãy chia sẻ với tôi! Tôi sẵn sàng đồng hành cùng bạn biến ý tưởng thành hiện thực.",
+      "mainDescription": "Phản hồi trong vòng 24 giờ",
+      "phoneDescription": "Liên hệ từ 9 giờ đến 18 giờ",
+      "addressDescription": "Có thể gặp mặt trực tiếp",
+      "faceDescription": "Nhắn tin cho tôi",
+      "calendarSubTitle": "Đặt lịch hẹn",
+      "calendarDescription": "Đặt lịch qua Calendly"
     },
     "veryGood": "Rất tốt",
     "advanced": "Tốt",
@@ -200,13 +212,25 @@
     "beginner": "Mới bắt đầu",
     "proficiency": "Thành thạo",
     "techAndSkill": "Công nghệ & Kỹ năng",
-    "desSkill": "Tôi có kinh nghiệm sâu rộng với nhiều công nghệ hiện đại, từ frontend đến backend, mobile development và cloud deployment."
+    "desSkill": "Tôi có kinh nghiệm sâu rộng với nhiều công nghệ hiện đại, từ frontend đến backend, mobile development và cloud deployment.",
+    "socialMedia": {
+      "title": "Mạng xã hội",
+      "connectSocialMedia": "Kết nối qua mạng xã hội"
+    },
+    "info": {
+      "techStackMain": "Công nghệ chính",
+      "yearsExperience": "Năm kinh nghiệm",
+      "helloIAm": "Xin chào, tôi là",
+      "IAmA": "Tôi là"
+    }
   },
   "login": {
     "login": "Đăng nhập",
     "password": "Mật khẩu",
     "saveLogin": "Lưu đăng nhập",
-    "noAccount": "Chưa có tài khoản?"
+    "noAccount": "Chưa có tài khoản?",
+    "loginSuccess": "Đăng nhập thành công",
+    "loginError": "Số điện thoại hoặc mật khẩu không đúng"
   },
   "auth": {
     "register": {

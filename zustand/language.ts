@@ -3,7 +3,6 @@ import { devtools, persist } from 'zustand/middleware'
 import { StorageValue } from 'zustand/middleware'
 
 import MessageEN from '@/public/assets/language/en.json'
-import MessageVN from '@/public/assets/language/vn.json'
 
 export enum LANGUAGE_SUPPORT {
   EN = 'en',
@@ -24,46 +23,62 @@ type Language = {
 }
 type LanguageState = {
   language: Language
-  setLanguage: (locale: LANGUAGE_SUPPORT) => void
+  setLanguage: (locale: LANGUAGE_SUPPORT) => Promise<void>
 }
 
-const getLanguage = (language: LANGUAGE_SUPPORT): Language => {
-  switch (language) {
-    case LANGUAGE_SUPPORT.EN:
-      return {
-        locale: LANGUAGE_SUPPORT.EN,
-        messages: MessageEN,
-      }
+const DEFAULT_LOCALE = LANGUAGE_SUPPORT.EN
 
-    default:
-      return {
-        locale: LANGUAGE_SUPPORT.VN,
-        messages: MessageVN,
-      }
+// `en` is always bundled (default + fallback, also rendered by the server).
+// Other languages are separate chunks, downloaded only when used.
+const languageLoaders: Record<Exclude<LANGUAGE_SUPPORT, LANGUAGE_SUPPORT.EN>, () => Promise<{ default: unknown }>> = {
+  [LANGUAGE_SUPPORT.VN]: () => import('@/public/assets/language/vn.json'),
+}
+
+const loadedMessages: Partial<Record<LANGUAGE_SUPPORT, unknown>> = { [DEFAULT_LOCALE]: MessageEN }
+
+/** Messages already in memory, `en` when the locale is not loaded yet */
+const getLoadedLanguage = (locale: LANGUAGE_SUPPORT): Language => ({
+  locale,
+  messages: loadedMessages[locale] ?? MessageEN,
+})
+
+const loadLanguage = async (locale: LANGUAGE_SUPPORT): Promise<Language> => {
+  if (!loadedMessages[locale] && locale !== LANGUAGE_SUPPORT.EN) {
+    loadedMessages[locale] = (await languageLoaders[locale]()).default
   }
+
+  return getLoadedLanguage(locale)
 }
+
+// Last requested locale: a slow download must not override a newer choice
+let requestedLocale: LANGUAGE_SUPPORT = DEFAULT_LOCALE
 
 export const language = create<LanguageState>()(
   devtools(
     persist(
       (set) => ({
-        language: {
-          locale: LANGUAGE_SUPPORT.VN,
-          messages: MessageVN,
-        },
+        language: getLoadedLanguage(DEFAULT_LOCALE),
 
-        setLanguage: (locale: LANGUAGE_SUPPORT) => {
-          const language = getLanguage(locale)
+        setLanguage: async (locale: LANGUAGE_SUPPORT) => {
+          requestedLocale = locale
 
-          set({ language })
+          try {
+            const language = await loadLanguage(locale)
+
+            if (requestedLocale === locale) set({ language })
+          } catch (error) {
+            // Download failed: keep the current language, the next call retries
+            // eslint-disable-next-line no-console
+            console.error(`Failed to load language "${locale}"`, error)
+          }
         },
       }),
       {
         storage: {
           getItem: (name: string) => {
-            const locale = localStorage.getItem(name) as LANGUAGE_SUPPORT
+            const locale = localStorage.getItem(name) === LANGUAGE_SUPPORT.VN ? LANGUAGE_SUPPORT.VN : DEFAULT_LOCALE
 
-            const language = getLanguage(locale || LANGUAGE_SUPPORT.VN)
+            const language = getLoadedLanguage(locale)
 
             return {
               state: {
@@ -79,6 +94,10 @@ export const language = create<LanguageState>()(
           },
         },
         name: 'language-zustand',
+        // The saved locale is restored right away, its messages are downloaded here when they are not bundled
+        onRehydrateStorage: () => (state) => {
+          if (state && state.language.locale !== DEFAULT_LOCALE) state.setLanguage(state.language.locale)
+        },
       }
     ),
     {

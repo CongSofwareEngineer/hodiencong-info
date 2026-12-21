@@ -6,13 +6,13 @@ import { SITE_CONFIG } from '@/config/site'
 import { LINK_CONTACT } from '@/constants/app'
 import { CERTIFICATES } from '@/constants/journey'
 import { PROFILE } from '@/constants/profile'
-import vn from '@/public/assets/language/vn.json'
+import en from '@/public/assets/language/en.json'
 
-// The site is served in Vietnamese by default (<html lang='vi'>), so SEO text comes from vn.json
-const seo = vn.portfolio.journey
+// The site is served in English by default (<html lang='en'>), so SEO text comes from en.json
+const seo = en.portfolio.journey
 const PATH = '/journey'
 // ~60 chars after the layout template appends the site name — avoids truncation in Google results
-const title = `${vn.portfolio.nav.journey} & ${seo.certificates.title.split(' & ')[0]}`
+const title = `${en.portfolio.nav.journey} & ${seo.certificates.title.split(' & ')[0]}`
 
 // Safety net: keep the page out of Google until every TODO placeholder has been replaced
 const hasPlaceholder = JSON.stringify(seo).includes('TODO')
@@ -22,14 +22,14 @@ const isFilled = (...values: string[]) => values.every((value) => !value.include
 export const metadata: Metadata = {
   title,
   description: seo.metaDes,
-  keywords: ['Hồ Diên Công', 'hành trình lập trình viên', 'chứng nhận khởi nghiệp', 'nghiên cứu khoa học', 'Fullstack Software Engineer'],
+  keywords: ['Hồ Diên Công', 'developer journey', 'startup certificates', 'scientific research', 'Fullstack Software Engineer'],
   alternates: { canonical: PATH },
   openGraph: {
     title,
     description: seo.metaDes,
     url: PATH,
     type: 'profile',
-    locale: 'vi_VN',
+    locale: 'en_US',
     siteName: SITE_CONFIG.title,
     images: { url: SITE_CONFIG.thumbnail, width: 1200, height: 630, alt: title },
   },
@@ -68,7 +68,7 @@ const buildJsonLd = () => {
     url: new URL(PATH, SITE_CONFIG.url).toString(),
     name: title,
     description: seo.metaDes,
-    inLanguage: 'vi',
+    inLanguage: 'en',
     mainEntity: {
       '@type': 'Person',
       name: PROFILE.name,

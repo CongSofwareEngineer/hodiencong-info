@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     emails: INFO_CONTACT.Mail,
     phoneNumbers: ['+84392225405'],
     siteName: SITE_CONFIG.title,
-    locale: 'vi',
+    locale: 'en_US',
     images: {
       url: SITE_CONFIG.thumbnail,
       width: 1200,
@@ -97,7 +97,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // <html className={`${inter.variable} `} suppressHydrationWarning lang='vi'>
-    <html suppressHydrationWarning className={`${oswald.variable} ${beVietnamPro.variable} ${chakraPetch.variable} ${jetBrainsMono.variable}`} lang='vi'>
+    <html suppressHydrationWarning className={`${oswald.variable} ${beVietnamPro.variable} ${chakraPetch.variable} ${jetBrainsMono.variable}`} lang='en'>
       <head>
         {/* {process.env.NEXT_PUBLIC_MODE_PRODUCTION && <GoogleTagManager gtmId='GTM-5V3MQKJS' />} */}
         {process.env.NEXT_PUBLIC_MODE_PRODUCTION && (

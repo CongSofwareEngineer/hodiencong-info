@@ -2,11 +2,11 @@ import { Suspense } from 'react'
 
 import EconomyClient from './client'
 
-import MessageVN from '@/public/assets/language/vn.json'
+import MessageEN from '@/public/assets/language/en.json'
 
 export const metadata = {
-  title: MessageVN.economy.meta.title,
-  description: MessageVN.economy.meta.description,
+  title: MessageEN.economy.meta.title,
+  description: MessageEN.economy.meta.description,
 }
 
 export default function EconomyScreen() {
