@@ -4,18 +4,22 @@ import useLanguage from '@/hooks/useLanguage'
 import AccountCloudAPI from '@/services/API/AccountCloud'
 import { AccountCloud } from '@/services/ClientApi/type'
 import { showNotificationError, showNotificationSuccess } from '@/utils/notification'
+import useBackupSheet from '@/hooks/useBackupSheet'
+import { BACKUP_ACTION, BACKUP_TYPE } from '@/types/backup'
 import InputForm from '@/components/MyForm/Input'
 
 const AccountCloudForm = ({ account, onSuccess, refetch }: { account?: AccountCloud; onSuccess: () => void; refetch: () => void }) => {
   const [formData, setFormData] = useState<Partial<AccountCloud>>(account || {})
   const [isLoading, setIsLoading] = useState(false)
   const { translate } = useLanguage()
+  const { backupRecord } = useBackupSheet(BACKUP_TYPE.AccountCloud)
 
   const create = async (body: Partial<AccountCloud>) => {
     const res = await AccountCloudAPI.create(body)
 
     if (res.data) {
       showNotificationSuccess(translate('accountClouds.addSuccess'))
+      backupRecord(BACKUP_ACTION.Create, { ...body, _id: res.data._id })
       refetch()
       onSuccess()
     } else {
@@ -28,6 +32,7 @@ const AccountCloudForm = ({ account, onSuccess, refetch }: { account?: AccountCl
 
     if (res.data) {
       showNotificationSuccess(translate('accountClouds.updateSuccess'))
+      backupRecord(BACKUP_ACTION.Update, { ...account, ...body, _id: account?._id })
       refetch()
       onSuccess()
     } else {

@@ -16,6 +16,9 @@ import useQuerySearch from '@/hooks/react-query/useQuerySearch'
 import AccountCloudAPI from '@/services/API/AccountCloud'
 import { AccountCloud } from '@/services/ClientApi/type'
 import { showNotificationError, showNotificationSuccess } from '@/utils/notification'
+import BackupAllButton from '@/components/BackupAllButton'
+import useBackupSheet from '@/hooks/useBackupSheet'
+import { BACKUP_ACTION, BACKUP_TYPE } from '@/types/backup'
 
 type AccountCloudSearchParams = {
   page?: number
@@ -31,6 +34,7 @@ const AccountCloudsPage = () => {
   const { openModal, closeModal } = useModal()
   const { translate } = useLanguage()
   const { isMobile } = useMedia()
+  const { backupRecord } = useBackupSheet(BACKUP_TYPE.AccountCloud)
   const [isDeleting, setIsDeleting] = useState<boolean>(false)
   const nameAppQuery = (params?.nameApp as string) || ''
   const [search, setSearch] = useState<string>(nameAppQuery)
@@ -54,7 +58,12 @@ const AccountCloudsPage = () => {
     if (confirm(translate('accountClouds.confirmDelete'))) {
       setIsDeleting(true)
       try {
-        await AccountCloudAPI.delete(id)
+        const res = await AccountCloudAPI.delete(id)
+
+        // A failed request resolves with `error`, it does not throw
+        if (res?.error) throw new Error(res.error)
+
+        backupRecord(BACKUP_ACTION.Delete, { ...data?.find((item) => item._id === id), _id: id })
         showNotificationSuccess(translate('accountClouds.deleteSuccess'))
         refetch()
       } catch {
@@ -134,13 +143,14 @@ const AccountCloudsPage = () => {
 
   return (
     <div className='container p-6 mx-auto  animate-slide-up font-sans'>
-      <div className='flex items-center justify-between mb-10'>
+      <div className='flex flex-wrap items-center justify-between gap-4 mb-10'>
         <div className='space-y-1'>
           <h1 className='text-3xl font-bold dark:text-white tracking-tight'>{translate('accountClouds.title')}</h1>
           <p className='text-sm text-gray-500 dark:text-slate-400'>
             {translate('accountClouds.subtitle') || 'Manage your cloud app accounts securely'}
           </p>
         </div>
+        <BackupAllButton type={BACKUP_TYPE.AccountCloud} />
       </div>
       <div className='mb-6 gap-2 flex justify-between'>
         <label className='input w-full max-w-[400px]'>

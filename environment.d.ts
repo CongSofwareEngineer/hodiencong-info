@@ -12,6 +12,10 @@ interface EnvironmentVariables {
   // Optional overrides, default to the ids in @/constants/economy
   readonly GOOGLE_ECONOMY_SHEET_ID?: string
   readonly GOOGLE_ECONOMY_DOC_ID?: string
+
+  // Accounts backup: append-only Apps Script, server only
+  readonly GOOGLE_BACKUP_SCRIPT_URL?: string
+  readonly GOOGLE_BACKUP_SECRET?: string
 }
 
 declare namespace NodeJS {

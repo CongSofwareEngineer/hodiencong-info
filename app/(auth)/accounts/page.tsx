@@ -14,6 +14,9 @@ import { Account } from '@/services/ClientApi/type'
 import AccountAPI from '@/services/API/Account'
 import useLanguage from '@/hooks/useLanguage'
 import { showNotificationError, showNotificationSuccess } from '@/utils/notification'
+import BackupAllButton from '@/components/BackupAllButton'
+import useBackupSheet from '@/hooks/useBackupSheet'
+import { BACKUP_ACTION, BACKUP_TYPE } from '@/types/backup'
 import useQuerySearch from '@/hooks/react-query/useQuerySearch'
 import useMedia from '@/hooks/useMedia'
 import InputForm from '@/components/MyForm/Input'
@@ -31,6 +34,7 @@ const AccountsPage = () => {
   const { openModal, closeModal } = useModal()
   const { translate } = useLanguage()
   const { isMobile } = useMedia()
+  const { backupRecord } = useBackupSheet(BACKUP_TYPE.Account)
   const [isDeleting, setIsDeleting] = useState<boolean>(false)
   const nameQuery = (params?.name as string) || ''
   const [search, setSearch] = useState<string>(nameQuery)
@@ -54,7 +58,12 @@ const AccountsPage = () => {
     if (confirm(translate('accounts.confirmDelete'))) {
       setIsDeleting(true)
       try {
-        await AccountAPI.delete(id)
+        const res = await AccountAPI.delete(id)
+
+        // A failed request resolves with `error`, it does not throw
+        if (res?.error) throw new Error(res.error)
+
+        backupRecord(BACKUP_ACTION.Delete, { ...data?.find((item) => item._id === id), _id: id })
         showNotificationSuccess(translate('accounts.deleteSuccess'))
         refetch()
       } catch {
@@ -133,13 +142,14 @@ const AccountsPage = () => {
 
   return (
     <div className='container p-6 mx-auto  animate-slide-up font-sans'>
-      <div className='flex items-center justify-between mb-10'>
+      <div className='flex flex-wrap items-center justify-between gap-4 mb-10'>
         <div className='space-y-1'>
           <h1 className='text-3xl font-bold dark:text-white tracking-tight'>{translate('accounts.title')}</h1>
           <p className='text-sm text-gray-500 dark:text-slate-400'>
             {translate('accounts.subtitle') || 'Securely manage your connected wallets and accounts'}
           </p>
         </div>
+        <BackupAllButton type={BACKUP_TYPE.Account} />
       </div>
 
       <div className='mb-6 flex justify-between'>
