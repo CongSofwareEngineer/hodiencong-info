@@ -309,14 +309,14 @@
   },
   "backup": {
     "list": {
-      "button": "Sao lưu tất cả lên Google Sheet"
+      "button": "Sao lưu tất cả"
     },
     "notification": {
-      "success": "Đã sao lưu {saved} dòng lên Google Sheet",
+      "success": "Đã sao lưu {saved} dòng",
       "partial": "Đã sao lưu {saved} dòng. Bỏ qua {skipped} dòng vì có dữ liệu chưa mã hóa",
       "notEncrypted": "Đã lưu nhưng CHƯA sao lưu: dòng này có dữ liệu chưa mã hóa",
-      "notConfigured": "Chưa sao lưu: chưa cấu hình sao lưu Google Sheet",
-      "failed": "Sao lưu lên Google Sheet thất bại. Bấm \"Sao lưu tất cả\" để thử lại"
+      "notConfigured": "Chưa sao lưu: chưa cấu hình sao lưu",
+      "failed": "Sao lưu thất bại. Bấm \"Sao lưu tất cả\" để thử lại"
     }
   },
   "accountClouds": {

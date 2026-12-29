@@ -313,14 +313,14 @@
   },
   "backup": {
     "list": {
-      "button": "Back up all to Google Sheet"
+      "button": "Back up all"
     },
     "notification": {
-      "success": "Backed up {saved} records to Google Sheet",
+      "success": "Backed up {saved} records",
       "partial": "Backed up {saved} records. {skipped} skipped because they contain data that is not encrypted",
       "notEncrypted": "Saved, but NOT backed up: this record contains data that is not encrypted",
-      "notConfigured": "Not backed up: Google Sheet backup is not configured",
-      "failed": "Google Sheet backup failed. Use \"Back up all\" to try again"
+      "notConfigured": "Not backed up: backup is not configured",
+      "failed": "Backup failed. Use \"Back up all\" to try again"
     }
   },
   "accountClouds": {

@@ -42,8 +42,10 @@ class BaseAPI<T, F> {
     config?: Partial<ClientAPITypeParam>
   ): Promise<ResponseType<R>> {
     let url = urlOriginal
+    // Our own Next.js routes: same origin, and they read the token cookie themselves
+    const isOwnApi = url.startsWith('/api/')
 
-    if (this.router && !url.startsWith('/auth')) {
+    if (this.router && !url.startsWith('/auth') && !isOwnApi) {
       url = this.router + '/' + url
       url = url.replace('//', '/')
     }
@@ -53,7 +55,8 @@ class BaseAPI<T, F> {
       url,
       body,
       method,
-      baseURL: this.baseUrl,
+      baseURL: isOwnApi ? window.location.origin : this.baseUrl,
+      ...(isOwnApi && { isAuth: false }),
     })
 
     if (!config?.noRefreshToken) {

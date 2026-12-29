@@ -4,8 +4,7 @@ import { Account } from '@/services/ClientApi/type'
 import useLanguage from '@/hooks/useLanguage'
 import AccountAPI from '@/services/API/Account'
 import { showNotificationError, showNotificationSuccess } from '@/utils/notification'
-import useBackupSheet from '@/hooks/useBackupSheet'
-import { BACKUP_ACTION, BACKUP_TYPE } from '@/types/backup'
+import useBackup from '@/hooks/useBackup'
 import InputForm from '@/components/MyForm/Input'
 import InputAreaForm from '@/components/MyForm/InputArea'
 import useMedia from '@/hooks/useMedia'
@@ -14,7 +13,7 @@ const AccountForm = ({ account, onSuccess, refetch }: { account?: Account; onSuc
   const [formData, setFormData] = useState<Partial<Account>>(account || {})
   const [isLoading, setIsLoading] = useState(false)
   const { translate } = useLanguage()
-  const { backupRecord } = useBackupSheet(BACKUP_TYPE.Account)
+  const { warnIfNotBackedUp } = useBackup(AccountAPI)
   const { isMobile } = useMedia()
 
   const create = async (body: any) => {
@@ -22,7 +21,7 @@ const AccountForm = ({ account, onSuccess, refetch }: { account?: Account; onSuc
 
     if (res.data) {
       showNotificationSuccess(translate('accounts.addSuccess'))
-      backupRecord(BACKUP_ACTION.Create, { ...body, _id: res.data._id })
+      warnIfNotBackedUp(res.backup)
       refetch()
       onSuccess()
     } else {
@@ -35,7 +34,7 @@ const AccountForm = ({ account, onSuccess, refetch }: { account?: Account; onSuc
 
     if (res.data) {
       showNotificationSuccess(translate('accounts.updateSuccess'))
-      backupRecord(BACKUP_ACTION.Update, { ...account, ...body, _id: account?._id })
+      warnIfNotBackedUp(res.backup)
       refetch()
       onSuccess()
     } else {

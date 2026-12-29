@@ -1,9 +1,12 @@
 import { Account } from '../ClientApi/type'
 
-import BaseAPI from './BaseAPI'
+import RecordAPI from './RecordAPI'
 
-class AccountService extends BaseAPI<Account, any> {
+import { BACKUP_TYPE } from '@/types/backup'
+
+class AccountService extends RecordAPI<Account, any> {
   router = '/account'
+  type = BACKUP_TYPE.Account
 }
 const AccountAPI = new AccountService()
 

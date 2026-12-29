@@ -41,6 +41,7 @@ const fetchConfig = async ({
   baseURL,
   isFile,
   headers,
+  isAuth = true,
 }: ServerAPIReqType): Promise<ResponseType<any>> => {
   const base = baseURL || process.env.NEXT_PUBLIC_API_APP || ''
 
@@ -54,7 +55,7 @@ const fetchConfig = async ({
 
   if (tokenRefresh) {
     headersConfig.Authorization = tokenRefresh
-  } else {
+  } else if (isAuth) {
     const tokenAccess = await getCookie<string>(COOKIE_KEY.TokenAccess)
 
     if (tokenAccess) {
@@ -90,9 +91,6 @@ const fetchConfig = async ({
       }
     }
   }
-
-  fullUrl = fullUrl.replace('//', '/')
-  fullUrl = fullUrl.replace('https:/', 'https://')
 
   const response = await fetch(fullUrl, options)
 

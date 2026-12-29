@@ -1,7 +1,7 @@
 import { BACKUP_MAX_CELL_LENGTH, BACKUP_MIN_ENCRYPTED_BYTES, BACKUP_SCHEMA, BACKUP_TIMEOUT_MS } from '@/constants/backup'
 import { BACKUP_TYPE, BackupPayload, BackupRecord, BackupResult } from '@/types/backup'
 
-// Server only. The single place that talks to the backup Google Sheet, reached through /api/backup.
+// Server only. The single place that talks to the backup Google Sheet, reached through services/RecordProxy.
 // It calls the Apps Script in scripts/google-sheet/append-only-backup.gs, which can only add rows.
 // Do not share the backup sheet with the service account of ./auth: that would allow edit and delete.
 
@@ -52,7 +52,7 @@ const callScript = async (body: Record<string, unknown>) => {
   return result as { ok: true; saved: number }
 }
 
-export const appendBackup = async ({ type, action, records, userId }: BackupPayload & { userId: string }): Promise<BackupResult> => {
+export const appendBackup = async ({ type, action, records, userId }: BackupPayload): Promise<BackupResult> => {
   const rows = records.map((record) => pickFields(type, record))
   const safeRows = rows.filter((row) => BACKUP_SCHEMA[type].encrypted.every((field) => !row[field] || isEncrypted(row[field])))
   const skipped = rows.length - safeRows.length

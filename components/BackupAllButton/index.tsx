@@ -1,12 +1,11 @@
 'use client'
 
-import useBackupSheet from '@/hooks/useBackupSheet'
+import useBackup, { BackupApi } from '@/hooks/useBackup'
 import useLanguage from '@/hooks/useLanguage'
-import { BACKUP_TYPE } from '@/types/backup'
 
-const BackupAllButton = ({ type }: { type: BACKUP_TYPE }) => {
+const BackupAllButton = ({ api }: { api: BackupApi }) => {
   const { translate } = useLanguage()
-  const { backupAll, isBackingUp } = useBackupSheet(type)
+  const { backupAll, isBackingUp } = useBackup(api)
 
   return (
     <button className='btn btn-outline btn-sm rounded-xl' disabled={isBackingUp} onClick={backupAll} type='button'>

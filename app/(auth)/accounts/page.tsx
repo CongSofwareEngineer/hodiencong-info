@@ -15,8 +15,7 @@ import AccountAPI from '@/services/API/Account'
 import useLanguage from '@/hooks/useLanguage'
 import { showNotificationError, showNotificationSuccess } from '@/utils/notification'
 import BackupAllButton from '@/components/BackupAllButton'
-import useBackupSheet from '@/hooks/useBackupSheet'
-import { BACKUP_ACTION, BACKUP_TYPE } from '@/types/backup'
+import useBackup from '@/hooks/useBackup'
 import useQuerySearch from '@/hooks/react-query/useQuerySearch'
 import useMedia from '@/hooks/useMedia'
 import InputForm from '@/components/MyForm/Input'
@@ -34,7 +33,7 @@ const AccountsPage = () => {
   const { openModal, closeModal } = useModal()
   const { translate } = useLanguage()
   const { isMobile } = useMedia()
-  const { backupRecord } = useBackupSheet(BACKUP_TYPE.Account)
+  const { warnIfNotBackedUp } = useBackup(AccountAPI)
   const [isDeleting, setIsDeleting] = useState<boolean>(false)
   const nameQuery = (params?.name as string) || ''
   const [search, setSearch] = useState<string>(nameQuery)
@@ -63,8 +62,8 @@ const AccountsPage = () => {
         // A failed request resolves with `error`, it does not throw
         if (res?.error) throw new Error(res.error)
 
-        backupRecord(BACKUP_ACTION.Delete, { ...data?.find((item) => item._id === id), _id: id })
         showNotificationSuccess(translate('accounts.deleteSuccess'))
+        warnIfNotBackedUp(res.backup)
         refetch()
       } catch {
         showNotificationError(translate('accounts.deleteError'))
@@ -149,7 +148,7 @@ const AccountsPage = () => {
             {translate('accounts.subtitle') || 'Securely manage your connected wallets and accounts'}
           </p>
         </div>
-        <BackupAllButton type={BACKUP_TYPE.Account} />
+        <BackupAllButton api={AccountAPI} />
       </div>
 
       <div className='mb-6 flex justify-between'>

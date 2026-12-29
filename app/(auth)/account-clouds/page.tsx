@@ -17,8 +17,7 @@ import AccountCloudAPI from '@/services/API/AccountCloud'
 import { AccountCloud } from '@/services/ClientApi/type'
 import { showNotificationError, showNotificationSuccess } from '@/utils/notification'
 import BackupAllButton from '@/components/BackupAllButton'
-import useBackupSheet from '@/hooks/useBackupSheet'
-import { BACKUP_ACTION, BACKUP_TYPE } from '@/types/backup'
+import useBackup from '@/hooks/useBackup'
 
 type AccountCloudSearchParams = {
   page?: number
@@ -34,7 +33,7 @@ const AccountCloudsPage = () => {
   const { openModal, closeModal } = useModal()
   const { translate } = useLanguage()
   const { isMobile } = useMedia()
-  const { backupRecord } = useBackupSheet(BACKUP_TYPE.AccountCloud)
+  const { warnIfNotBackedUp } = useBackup(AccountCloudAPI)
   const [isDeleting, setIsDeleting] = useState<boolean>(false)
   const nameAppQuery = (params?.nameApp as string) || ''
   const [search, setSearch] = useState<string>(nameAppQuery)
@@ -63,8 +62,8 @@ const AccountCloudsPage = () => {
         // A failed request resolves with `error`, it does not throw
         if (res?.error) throw new Error(res.error)
 
-        backupRecord(BACKUP_ACTION.Delete, { ...data?.find((item) => item._id === id), _id: id })
         showNotificationSuccess(translate('accountClouds.deleteSuccess'))
+        warnIfNotBackedUp(res.backup)
         refetch()
       } catch {
         showNotificationError(translate('accountClouds.deleteError'))
@@ -150,7 +149,7 @@ const AccountCloudsPage = () => {
             {translate('accountClouds.subtitle') || 'Manage your cloud app accounts securely'}
           </p>
         </div>
-        <BackupAllButton type={BACKUP_TYPE.AccountCloud} />
+        <BackupAllButton api={AccountCloudAPI} />
       </div>
       <div className='mb-6 gap-2 flex justify-between'>
         <label className='input w-full max-w-[400px]'>

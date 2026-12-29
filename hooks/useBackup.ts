@@ -1,56 +1,49 @@
 import { useState } from 'react'
 
+import { ResponseType } from '@/config/fetchConfig'
 import { BACKUP_TOAST_MS } from '@/constants/backup'
 import useLanguage from '@/hooks/useLanguage'
-import BackupAPI from '@/services/API/Backup'
-import { BACKUP_ACTION, BACKUP_ERROR, BACKUP_TYPE, BackupRecord } from '@/types/backup'
+import { BACKUP_STATUS, BackupAllResult } from '@/types/backup'
 import { showNotificationError, showNotificationSuccess } from '@/utils/notification'
 
-/** Copies saved records to the backup Google Sheet and warns when a copy is missing. */
-const useBackupSheet = (type: BACKUP_TYPE) => {
+export type BackupApi = { backupAll: () => Promise<ResponseType<BackupAllResult | null>> }
+
+/** Shows the backup status that the server returns with every saved change. */
+const useBackup = (api: BackupApi) => {
   const { translate } = useLanguage()
   const [isBackingUp, setIsBackingUp] = useState(false)
 
-  const showError = (error: unknown) => {
-    const code = error instanceof Error ? error.message : ''
-    const options = { timeout: BACKUP_TOAST_MS }
+  const showError = (message: string) => showNotificationError(message, { timeout: BACKUP_TOAST_MS })
 
-    if (code === BACKUP_ERROR.NotEncrypted) return showNotificationError(translate('backup.notification.notEncrypted'), options)
-    if (code === BACKUP_ERROR.NotConfigured) return showNotificationError(translate('backup.notification.notConfigured'), options)
+  const warnIfNotBackedUp = (status: BACKUP_STATUS = BACKUP_STATUS.Failed) => {
+    if (status === BACKUP_STATUS.Ok) return
+    if (status === BACKUP_STATUS.NotEncrypted) return showError(translate('backup.notification.notEncrypted'))
+    if (status === BACKUP_STATUS.NotConfigured) return showError(translate('backup.notification.notConfigured'))
 
-    return showNotificationError(translate('backup.notification.failed'), options)
-  }
-
-  /** Call only after the database accepted the change. Never throws: the change itself is already saved. */
-  const backupRecord = async (action: BACKUP_ACTION, record: BackupRecord) => {
-    try {
-      const { skipped } = await BackupAPI.appendRecord(type, action, record)
-
-      if (skipped > 0) throw new Error(BACKUP_ERROR.NotEncrypted)
-    } catch (error) {
-      showError(error)
-    }
+    showError(translate('backup.notification.failed'))
   }
 
   const backupAll = async () => {
     setIsBackingUp(true)
 
     try {
-      const { saved, skipped } = await BackupAPI.appendAll(type)
+      const { data } = await api.backupAll()
 
-      if (skipped > 0) {
-        showNotificationError(translate('backup.notification.partial', { saved, skipped }), { timeout: BACKUP_TOAST_MS })
+      if (data?.backup === BACKUP_STATUS.Ok) {
+        showNotificationSuccess(translate('backup.notification.success', { saved: data.saved }))
+      } else if (data?.backup === BACKUP_STATUS.NotEncrypted) {
+        showError(translate('backup.notification.partial', { saved: data.saved, skipped: data.skipped }))
       } else {
-        showNotificationSuccess(translate('backup.notification.success', { saved }))
+        warnIfNotBackedUp(data?.backup)
       }
-    } catch (error) {
-      showError(error)
+    } catch {
+      warnIfNotBackedUp()
     } finally {
       setIsBackingUp(false)
     }
   }
 
-  return { backupRecord, backupAll, isBackingUp }
+  return { warnIfNotBackedUp, backupAll, isBackingUp }
 }
 
-export default useBackupSheet
+export default useBackup
