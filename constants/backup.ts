@@ -9,7 +9,8 @@ export const BACKUP_SCHEMA: Record<BACKUP_TYPE, { fields: string[]; encrypted: s
   },
   [BACKUP_TYPE.AccountCloud]: {
     fields: ['nameApp', 'userName', 'password', 'pinCode', 'stk', 'pinCodeBackup', 'type'],
-    encrypted: ['password', 'pinCode', 'pinCodeBackup'],
+    // On purpose: only Account data has to be encrypted
+    encrypted: [],
   },
 }
 
