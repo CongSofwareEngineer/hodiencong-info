@@ -31,7 +31,7 @@ const callBackend = async (url: string, method: REQUEST_TYPE, body?: unknown) =>
   return res.data
 }
 
-const getUserId = async () => {
+export const getUserId = async () => {
   const user = await callBackend('/user/info-me', REQUEST_TYPE.POST)
 
   return String(user?._id || user?.id || '')

@@ -1,5 +1,5 @@
 /**
- * Append-only backup for Accounts and Account Clouds.
+ * Append-only backup for Accounts and Account Clouds, and the storage of Debts and Weddings.
  *
  * This file does not run inside the Next.js app. Paste it into the Google Sheet that
  * stores the backup: Extensions > Apps Script.
@@ -15,8 +15,9 @@
  * After editing this file, use Deploy > Manage deployments > Edit > New version,
  * otherwise the /exec URL keeps running the old code.
  *
- * On purpose there is no doGet and no read, update or delete action: whoever gets the
- * secret can only add rows.
+ * On purpose there is no doGet and no way to change or delete a row: whoever gets the
+ * secret can only add rows, and read the tabs marked `readable`. Accounts and AccountClouds
+ * must never be readable.
  */
 
 var META_COLUMNS = ['savedAt', 'status', 'userId', '_id']
@@ -24,13 +25,17 @@ var META_COLUMNS = ['savedAt', 'status', 'userId', '_id']
 // Name of the `status` column in sheets created by the first version of this script
 var OLD_STATUS_COLUMN = 'action'
 
-// Keep in sync with BACKUP_SCHEMA in constants/backup.ts
+// Keep in sync with BACKUP_SCHEMA in constants/backup.ts and LEDGER_SCHEMA in constants/ledger.ts.
+// `readable` tabs have no other storage than this sheet, so the web server can read them.
 var TABS = {
   accounts: { name: 'Accounts', fields: ['name', 'address', 'privateKey', 'seedPhrase'] },
   accountClouds: {
     name: 'AccountClouds',
     fields: ['nameApp', 'userName', 'password', 'pinCode', 'stk', 'pinCodeBackup', 'type'],
   },
+  debts: { name: 'Debts', fields: ['name', 'date', 'amount', 'note'], readable: true },
+  debtPayments: { name: 'DebtPayments', fields: ['debtId', 'date', 'amount', 'method'], readable: true },
+  weddings: { name: 'Weddings', fields: ['name', 'date', 'amount', 'method'], readable: true },
 }
 
 // Written in the `status` column, with the pale color of the row. null keeps the default color of the sheet.
@@ -57,6 +62,10 @@ function doPost(e) {
 
     if (!secret || body.secret !== secret) return reply({ ok: false, error: 'unauthorized' })
 
+    if (body.action === 'read') {
+      return body.userId ? reply({ ok: true, rows: readRows(String(body.userId)) }) : reply({ ok: false, error: 'invalid_request' })
+    }
+
     var tab = Object.prototype.hasOwnProperty.call(TABS, body.type) ? TABS[body.type] : null
     var records = body.records
 
@@ -65,15 +74,59 @@ function doPost(e) {
       return reply({ ok: false, error: 'invalid_records' })
     }
 
-    return reply({ ok: true, saved: appendRecords(tab, body.action, body.userId, records) })
+    var savedAt = new Date().toISOString()
+
+    return reply({ ok: true, savedAt: savedAt, saved: appendRecords(tab, body.action, body.userId, records, savedAt) })
   } catch (error) {
     return reply({ ok: false, error: String((error && error.message) || error) })
   }
 }
 
-function appendRecords(tab, status, userId, records) {
+/** Every row of one user in the `readable` tabs, history included. The browser keeps the last row of each _id. */
+function readRows(userId) {
+  var spreadsheet = SpreadsheetApp.getActiveSpreadsheet()
+  var result = {}
+
+  Object.keys(TABS).forEach(function (type) {
+    if (TABS[type].readable) result[type] = readTab(spreadsheet, TABS[type], userId)
+  })
+
+  return result
+}
+
+function readTab(spreadsheet, tab, userId) {
+  var sheet = spreadsheet.getSheetByName(tab.name)
+
+  // The tab is created by the first write
+  if (!sheet || sheet.getLastRow() < 2) return []
+
   var columns = META_COLUMNS.concat(tab.fields)
-  var savedAt = new Date().toISOString()
+  var values = sheet.getRange(1, 1, sheet.getLastRow(), columns.length).getValues()
+  var userIndex = columns.indexOf('userId')
+  var timeZone = spreadsheet.getSpreadsheetTimeZone()
+
+  if (values.shift().join('|') !== columns.join('|')) throw new Error('header_mismatch: ' + tab.name)
+
+  return values
+    .filter(function (row) {
+      return String(row[userIndex]) === userId
+    })
+    .map(function (row) {
+      var record = {}
+
+      columns.forEach(function (column, index) {
+        // A date typed by hand in the sheet is not text anymore
+        var isDate = Object.prototype.toString.call(row[index]) === '[object Date]'
+
+        if (column !== 'userId') record[column] = isDate ? Utilities.formatDate(row[index], timeZone, 'yyyy-MM-dd') : toText(row[index])
+      })
+
+      return record
+    })
+}
+
+function appendRecords(tab, status, userId, records, savedAt) {
+  var columns = META_COLUMNS.concat(tab.fields)
 
   var rows = records.map(function (record) {
     var meta = [savedAt, status, toText(userId), toText(record._id)]

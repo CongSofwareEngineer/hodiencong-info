@@ -15,10 +15,10 @@ import FinanceAPI from '@/services/API/Finance'
 import useLanguage from '@/hooks/useLanguage'
 import { showNotificationError, showNotificationSuccess } from '@/utils/notification'
 import useQuerySearch from '@/hooks/react-query/useQuerySearch'
-import { cn } from '@/utils/tailwind'
 import { numberWithCommas } from '@/utils/functions'
 import useMedia from '@/hooks/useMedia'
 import InputForm from '@/components/MyForm/Input'
+import SummaryCard from '@/components/SummaryCard'
 
 type FinanceSearchParams = {
   page?: number
@@ -30,37 +30,6 @@ const formatUsd = (value: number) => {
   if (!Number.isFinite(value)) return '--'
 
   return `$${numberWithCommas(value.toFixed(2))}`
-}
-
-const SummaryCard = ({
-  label,
-  value,
-  tone = 'neutral',
-  isLoading,
-}: {
-  label: string
-  value: string
-  tone?: 'neutral' | 'good' | 'bad' | 'focus'
-  isLoading?: boolean
-}) => {
-  const tones = {
-    neutral: 'from-slate-50/80 to-white dark:from-slate-900/50 dark:to-slate-900/20 border-slate-200/70 dark:border-slate-800/70',
-    good: 'from-emerald-50/80 to-white dark:from-emerald-950/25 dark:to-slate-900/20 border-emerald-200/60 dark:border-emerald-900/50',
-    bad: 'from-rose-50/80 to-white dark:from-rose-950/25 dark:to-slate-900/20 border-rose-200/60 dark:border-rose-900/50',
-    focus: 'from-amber-50/80 to-white dark:from-amber-950/25 dark:to-slate-900/20 border-amber-200/60 dark:border-amber-900/50',
-  } as const
-
-  return (
-    <div className={cn('relative overflow-hidden rounded-2xl border bg-gradient-to-b p-5 shadow-sm', tones[tone])}>
-      <div className='absolute inset-0 pointer-events-none opacity-[0.06] dark:opacity-[0.08] bg-[radial-gradient(circle_at_20%_20%,#000_0,transparent_55%)]' />
-      <div className='relative'>
-        <div className='text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400'>{label}</div>
-        <div className='mt-2 font-mono text-2xl font-extrabold text-slate-900 dark:text-white'>
-          {isLoading ? <span className='inline-block h-8 w-36 animate-pulse rounded-lg bg-slate-200/70 dark:bg-slate-800/70' /> : value}
-        </div>
-      </div>
-    </div>
-  )
 }
 
 const FinancesPage = () => {

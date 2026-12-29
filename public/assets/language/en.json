@@ -101,7 +101,25 @@
     "info": "Info",
     "skills": "Skills",
     "experience": "Experience",
-    "softwareEngineer": "Software Engineer"
+    "softwareEngineer": "Software Engineer",
+    "menu": "Menu",
+    "toggleTheme": "Toggle light and dark theme",
+    "userMenu": "Account menu",
+    "signedInAs": "Signed in as",
+    "nav": {
+      "finances": "Finance",
+      "debts": "Debts",
+      "weddings": "Weddings",
+      "accounts": "Accounts",
+      "accountClouds": "Cloud",
+      "other": "Other",
+      "economy": "Economy",
+      "secure": "Encryption",
+      "laundry": "Laundry",
+      "blog": "Blog",
+      "adminUsers": "Manage users",
+      "adminLaundry": "Manage laundry"
+    }
   },
   "secure": {
     "title": "Data Encryption Tool",
@@ -373,6 +391,102 @@
     "summaryError": "Could not load summary.",
     "subtitle": "Efficiently track and manage your financial records",
     "noFinances": "No financial records found"
+  },
+  "ledger": {
+    "list": {
+      "add": "Add new",
+      "all": "All",
+      "filter": "Filter by status",
+      "searchPlaceholder": "Search by name...",
+      "loadError": "Could not load data from the Google Sheet.",
+      "retry": "Try again"
+    },
+    "form": {
+      "amount": "Amount (VND)"
+    },
+    "notification": {
+      "saveSuccess": "Saved to the Google Sheet",
+      "saveError": "Could not save. Please try again",
+      "deleteSuccess": "Deleted",
+      "deleteError": "Could not delete. Please try again"
+    }
+  },
+  "debts": {
+    "title": "Debt management",
+    "list": {
+      "subtitle": "Who owes you, how much, and what they have paid back",
+      "name": "Debtor",
+      "date": "Date",
+      "amount": "Debt",
+      "paid": "Paid",
+      "remaining": "Remaining",
+      "status": "Status",
+      "empty": "No debts found",
+      "confirmDelete": "Delete the debt of {name} and all its payments?"
+    },
+    "summary": {
+      "amount": "Total lent",
+      "paid": "Total paid back",
+      "remaining": "Total remaining"
+    },
+    "status": {
+      "owing": "Owing",
+      "partial": "Partly paid",
+      "paid": "Fully paid"
+    },
+    "method": {
+      "cash": "Cash",
+      "transfer": "Bank transfer"
+    },
+    "form": {
+      "addTitle": "Add a debt",
+      "editTitle": "Edit the debt",
+      "name": "Debtor",
+      "date": "Date",
+      "amount": "Debt amount (VND)",
+      "note": "Note",
+      "amountBelowPaid": "The debt cannot be lower than the {paid} already paid"
+    },
+    "payment": {
+      "add": "Add payment",
+      "edit": "Edit payment",
+      "history": "Payment history",
+      "empty": "No payments yet",
+      "date": "Payment date",
+      "amount": "Amount paid (VND)",
+      "method": "Method",
+      "amountAboveRemaining": "The payment cannot be higher than the remaining {remaining}",
+      "confirmDelete": "Delete this payment?"
+    }
+  },
+  "weddings": {
+    "title": "Weddings",
+    "list": {
+      "subtitle": "Weddings you went to and how much you gave",
+      "name": "Whose wedding",
+      "date": "Wedding date",
+      "amount": "Gift",
+      "status": "Status",
+      "empty": "No weddings found",
+      "confirmDelete": "Delete the wedding of {name}?"
+    },
+    "summary": {
+      "total": "Total given",
+      "envelope": "By envelope",
+      "transfer": "By transfer"
+    },
+    "method": {
+      "envelope": "Envelope",
+      "transfer": "Bank transfer"
+    },
+    "form": {
+      "addTitle": "Add a wedding",
+      "editTitle": "Edit the wedding",
+      "name": "Whose wedding",
+      "date": "Wedding date",
+      "amount": "Gift amount (VND)",
+      "method": "Status"
+    }
   },
   "laundry": {
     "title": "Laundry Service",

@@ -101,7 +101,25 @@
     "info": "Thông tin",
     "skills": "Kỹ năng",
     "softwareEngineer": "Kỹ sư phần mềm",
-    "experience": "Kinh nghiệm"
+    "experience": "Kinh nghiệm",
+    "menu": "Menu",
+    "toggleTheme": "Đổi giao diện sáng tối",
+    "userMenu": "Menu tài khoản",
+    "signedInAs": "Đang đăng nhập",
+    "nav": {
+      "finances": "Tài chính",
+      "debts": "Nợ",
+      "weddings": "Đám cưới",
+      "accounts": "Tài khoản",
+      "accountClouds": "Cloud",
+      "other": "Khác",
+      "economy": "Kinh tế",
+      "secure": "Mã hóa",
+      "laundry": "Giặt ủi",
+      "blog": "Blog",
+      "adminUsers": "Quản lý người dùng",
+      "adminLaundry": "Quản lý giặt ủi"
+    }
   },
   "secure": {
     "title": "Công cụ mã hóa dữ liệu",
@@ -369,6 +387,102 @@
     "summaryError": "Không tải được tổng quan.",
     "subtitle": "Theo dõi và quản lý hiệu quả hồ sơ tài chính của bạn",
     "noFinances": "Không tìm thấy hồ sơ tài chính nào"
+  },
+  "ledger": {
+    "list": {
+      "add": "Thêm mới",
+      "all": "Tất cả",
+      "filter": "Lọc theo trạng thái",
+      "searchPlaceholder": "Tìm theo tên...",
+      "loadError": "Không tải được dữ liệu từ Google Sheet.",
+      "retry": "Thử lại"
+    },
+    "form": {
+      "amount": "Số tiền (VND)"
+    },
+    "notification": {
+      "saveSuccess": "Đã lưu vào Google Sheet",
+      "saveError": "Lưu thất bại, vui lòng thử lại",
+      "deleteSuccess": "Đã xóa",
+      "deleteError": "Xóa thất bại, vui lòng thử lại"
+    }
+  },
+  "debts": {
+    "title": "Quản lý nợ",
+    "list": {
+      "subtitle": "Ai đang nợ bạn, nợ bao nhiêu và đã trả được bao nhiêu",
+      "name": "Người nợ",
+      "date": "Ngày nợ",
+      "amount": "Số tiền nợ",
+      "paid": "Đã trả",
+      "remaining": "Còn nợ",
+      "status": "Trạng thái",
+      "empty": "Không có khoản nợ nào",
+      "confirmDelete": "Xóa khoản nợ của {name} và toàn bộ lần trả?"
+    },
+    "summary": {
+      "amount": "Tổng cho nợ",
+      "paid": "Tổng đã trả",
+      "remaining": "Tổng còn nợ"
+    },
+    "status": {
+      "owing": "Đang nợ",
+      "partial": "Trả một phần",
+      "paid": "Đã trả hết"
+    },
+    "method": {
+      "cash": "Tiền mặt",
+      "transfer": "Chuyển khoản"
+    },
+    "form": {
+      "addTitle": "Thêm khoản nợ",
+      "editTitle": "Sửa khoản nợ",
+      "name": "Người nợ",
+      "date": "Ngày nợ",
+      "amount": "Số tiền nợ (VND)",
+      "note": "Ghi chú",
+      "amountBelowPaid": "Số tiền nợ không được nhỏ hơn số đã trả ({paid})"
+    },
+    "payment": {
+      "add": "Thêm lần trả",
+      "edit": "Sửa lần trả",
+      "history": "Lịch sử trả",
+      "empty": "Chưa trả lần nào",
+      "date": "Ngày trả",
+      "amount": "Số tiền trả (VND)",
+      "method": "Hình thức",
+      "amountAboveRemaining": "Số tiền trả không được lớn hơn số còn nợ ({remaining})",
+      "confirmDelete": "Xóa lần trả này?"
+    }
+  },
+  "weddings": {
+    "title": "Đám cưới",
+    "list": {
+      "subtitle": "Các đám cưới bạn đã đi và số tiền mừng",
+      "name": "Người cưới",
+      "date": "Ngày cưới",
+      "amount": "Tiền đi",
+      "status": "Trạng thái",
+      "empty": "Không có đám cưới nào",
+      "confirmDelete": "Xóa đám cưới của {name}?"
+    },
+    "summary": {
+      "total": "Tổng tiền đã đi",
+      "envelope": "Phong bì",
+      "transfer": "Chuyển khoản"
+    },
+    "method": {
+      "envelope": "Phong bì",
+      "transfer": "Chuyển khoản"
+    },
+    "form": {
+      "addTitle": "Thêm đám cưới",
+      "editTitle": "Sửa đám cưới",
+      "name": "Người cưới",
+      "date": "Ngày cưới",
+      "amount": "Số tiền đi (VND)",
+      "method": "Trạng thái"
+    }
   },
   "laundry": {
     "title": "Dịch vụ Giặt ủi",

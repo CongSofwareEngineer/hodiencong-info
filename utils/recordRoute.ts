@@ -8,28 +8,28 @@ export type RecordRouteContext = { params: Promise<{ type: string }> }
 
 const isBackupType = (type: string): type is BACKUP_TYPE => Object.values(BACKUP_TYPE).includes(type as BACKUP_TYPE)
 
-/** Shared steps of the /api/records routes: origin check, type check, error shape. */
-export const handleRecordRoute = async (
-  req: NextRequest,
-  { params }: RecordRouteContext,
-  action: (type: BACKUP_TYPE) => Promise<Response>
-): Promise<Response> => {
+/** Shared steps of the routes that need a logged in user: origin check, error shape. */
+export const handleApiRoute = async (req: NextRequest, action: () => Promise<Response>): Promise<Response> => {
   const blocked = guardApi(req)
 
   if (blocked) return blocked
 
-  const { type } = await params
-
-  if (!isBackupType(type)) return jsonResponse({ error: 'Not found' }, 404)
-
   try {
-    return await action(type)
+    return await action()
   } catch (error) {
     // Keeps the backend status: a 401 makes the browser refresh its token and retry
     if (error instanceof BackendError) return jsonResponse({ error: 'Request refused' }, error.status)
 
-    console.error('[records]', error instanceof Error ? error.message : error)
+    console.error(`[${req.nextUrl.pathname}]`, error instanceof Error ? error.message : error)
 
     return jsonResponse({ error: 'Unexpected error' }, 500)
   }
 }
+
+/** handleApiRoute, plus the type check of the /api/records routes. */
+export const handleRecordRoute = (req: NextRequest, { params }: RecordRouteContext, action: (type: BACKUP_TYPE) => Promise<Response>) =>
+  handleApiRoute(req, async () => {
+    const { type } = await params
+
+    return isBackupType(type) ? action(type) : jsonResponse({ error: 'Not found' }, 404)
+  })

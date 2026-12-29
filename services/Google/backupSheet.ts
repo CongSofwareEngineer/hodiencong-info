@@ -1,8 +1,8 @@
 import { BACKUP_MAX_CELL_LENGTH, BACKUP_MIN_ENCRYPTED_BYTES, BACKUP_SCHEMA, BACKUP_TIMEOUT_MS } from '@/constants/backup'
 import { BACKUP_TYPE, BackupPayload, BackupRecord, BackupResult } from '@/types/backup'
 
-// Server only. The single place that talks to the backup Google Sheet, reached through services/RecordProxy.
-// It calls the Apps Script in scripts/google-sheet/append-only-backup.gs, which can only add rows.
+// Server only. The single place that talks to the Google Sheet, reached through services/RecordProxy and ./ledgerSheet.
+// It calls the Apps Script in scripts/google-sheet/append-only-backup.gs, which can add rows but never change or delete them.
 // Do not share the backup sheet with the service account of ./auth: that would allow edit and delete.
 
 export const isBackupConfigured = () => Boolean(process.env.GOOGLE_BACKUP_SCRIPT_URL && process.env.GOOGLE_BACKUP_SECRET)
@@ -35,7 +35,7 @@ const pickFields = (type: BACKUP_TYPE, record: BackupRecord) => {
   return result
 }
 
-const callScript = async (body: Record<string, unknown>) => {
+export const callScript = async <T>(body: Record<string, unknown>) => {
   const response = await fetch(process.env.GOOGLE_BACKUP_SCRIPT_URL!, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -49,7 +49,7 @@ const callScript = async (body: Record<string, unknown>) => {
 
   if (!result?.ok) throw new Error(`Backup script failed: ${result?.error || `unexpected answer (${response.status})`}`)
 
-  return result as { ok: true; saved: number }
+  return result as T
 }
 
 export const appendBackup = async ({ type, action, records, userId }: BackupPayload): Promise<BackupResult> => {
@@ -59,7 +59,7 @@ export const appendBackup = async ({ type, action, records, userId }: BackupPayl
 
   if (safeRows.length === 0) return { saved: 0, skipped }
 
-  const { saved } = await callScript({ type, action, userId, records: safeRows })
+  const { saved } = await callScript<{ saved: number }>({ type, action, userId, records: safeRows })
 
   if (saved !== safeRows.length) throw new Error(`Backup script saved ${saved} of ${safeRows.length} rows`)
 
