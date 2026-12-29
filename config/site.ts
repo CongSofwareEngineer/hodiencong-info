@@ -24,3 +24,5 @@ export const SITE_CONFIG = {
   url: 'https://hdcong.vercel.app/',
   thumbnail: '/thumbnail.png',
 }
+
+export const ROBOTS_NO_INDEX = { index: false, follow: false }

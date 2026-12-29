@@ -13,7 +13,7 @@ export async function generateMetadata(_: any, parent: ResolvingMetadata): Promi
     des: 'Dịch vụ giặt ủi chuyên nghiệp dành riêng cho sinh viên Thủ Dầu Một. Giá cực rẻ, giặt riêng sạch sẽ, lấy nhanh trong ngày. Uy tín, minh bạch, giúp bạn tiết kiệm thời gian và chi phí.',
   })
 
-  return metaData
+  return { ...metaData, robots: { index: true, follow: true } }
 }
 
 export default function LaundryPage() {
