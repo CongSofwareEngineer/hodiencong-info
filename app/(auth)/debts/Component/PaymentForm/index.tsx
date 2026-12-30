@@ -2,7 +2,7 @@ import { FormEvent, useState } from 'react'
 
 import AmountInput from '@/components/Ledger/AmountInput'
 import SelectInput from '@/components/Ledger/SelectInput'
-import InputForm from '@/components/MyForm/Input'
+import InputDate from '@/components/MyForm/InputDate'
 import useLedger from '@/hooks/react-query/useLedger'
 import useLanguage from '@/hooks/useLanguage'
 import { Debt, DebtPayment, LEDGER_ACTION, LEDGER_TYPE, PAYMENT_METHOD } from '@/types/ledger'
@@ -53,14 +53,7 @@ const PaymentForm = ({ debt, payment, onDone }: Props) => {
       <div className='font-semibold'>{translate(payment ? 'debts.payment.edit' : 'debts.payment.add')}</div>
       <AmountInput label={translate('debts.payment.amount')} value={form.amount} onChange={(amount) => setForm({ ...form, amount })} />
       <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
-        <InputForm
-          isRequired
-          label={translate('debts.payment.date')}
-          max='9999-12-31'
-          type='date'
-          value={form.date}
-          onChange={(date) => setForm({ ...form, date })}
-        />
+        <InputDate isRequired label={translate('debts.payment.date')} value={form.date} onChange={(date) => setForm({ ...form, date })} />
         <SelectInput
           label={translate('debts.payment.method')}
           options={Object.values(PAYMENT_METHOD).map((value) => ({ value, label: translate(`debts.method.${value}`) }))}

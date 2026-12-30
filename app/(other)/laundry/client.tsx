@@ -11,6 +11,7 @@ import { cn } from '@/utils/tailwind'
 import { showNotificationSuccess } from '@/utils/notification'
 import MyForm from '@/components/MyForm'
 import InputForm from '@/components/MyForm/Input'
+import InputDate from '@/components/MyForm/InputDate'
 
 export default function LaundryClient() {
   const { translate } = useLanguage()
@@ -149,14 +150,7 @@ export default function LaundryClient() {
                       className='w-full'
                       // suffix={translate('laundry.kg')}
                     />
-                    <InputForm
-                      placeholder='yyyy-mm-dd'
-                      type='date'
-                      value={pickupDate}
-                      onChange={setPickupDate}
-                      className='w-full'
-                      label={translate('laundry.pickupDate')}
-                    />
+                    <InputDate value={pickupDate} onChange={setPickupDate} className='w-full' label={translate('laundry.pickupDate')} />
                   </div>
                 </div>
 

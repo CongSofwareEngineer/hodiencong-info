@@ -82,7 +82,7 @@ const KnowledgeForm = ({ section, revisionId, refetch, onCancel, onSuccess }: Pr
       />
 
       <fieldset className='fieldset w-full py-0'>
-        <legend className='fieldset-legend pb-1 text-sm font-medium'>{translate('economy.knowledge.levelLabel')}</legend>
+        <legend className='fieldset-legend mb-0 pb-1.5 text-sm font-medium'>{translate('economy.knowledge.levelLabel')}</legend>
         <select className='select w-full' value={level} onChange={(event) => setLevel(Number(event.target.value))}>
           <option value={1}>{translate('economy.knowledge.level1')}</option>
           <option value={2}>{translate('economy.knowledge.level2')}</option>

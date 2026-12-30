@@ -4,7 +4,8 @@ export const LEDGER_ID_PATTERN = /^[\w-]{1,64}$/
 
 const NAME = /^(?=[^]*\S)[^]{1,200}$/
 const DATE = /^\d{4}-\d{2}-\d{2}$/
-const AMOUNT = /^[1-9]\d{0,14}$/
+// In thousands of VND, see SHEET_AMOUNT_UNIT in utils/ledger.ts
+const AMOUNT = /^[1-9]\d{0,11}$/
 
 // Columns of each tab with the text they accept.
 // Keep the names in sync with TABS in scripts/google-sheet/append-only-backup.gs

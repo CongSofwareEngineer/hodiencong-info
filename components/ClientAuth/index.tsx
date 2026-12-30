@@ -39,23 +39,13 @@ const ClientAuth = ({ children }: { children: React.ReactNode }) => {
         children
       ) : (
         <div className='flex flex-col items-center justify-center h-screen'>
-          <button
-            className={cn('btn btn-primary', cn(isLoginLoading && 'bg-transparent'))}
-            onClick={() => {
-              if (!isLoginLoading) {
-                router.push('/login')
-              }
-            }}
-            type='button'
-          >
-            {isLoginLoading ? (
-              <div className='max-w-sm animate-pulse' role='status'>
-                <div className=' bg-blue-600 rounded-full w-28 h-10 flex items-center justify-center'>Loading....</div>
-              </div>
-            ) : (
-              'Login'
-            )}
-          </button>
+          {isLoginLoading ? (
+            <span className='loading loading-ring loading-xl text-amber-300' />
+          ) : (
+            <button className={cn('btn btn-primary', cn(isLoginLoading && 'bg-transparent'))} onClick={() => router.push('/login')} type='button'>
+              {'Login'}
+            </button>
+          )}
         </div>
       )}
     </Suspense>

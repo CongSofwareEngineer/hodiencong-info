@@ -29,6 +29,7 @@
     "copied": "Copied"
   },
   "placeholder": {
+    "selectDate": "Select date",
     "address": "Address",
     "calendly": "Calendly",
     "viewDetail": "View detail",
@@ -108,10 +109,12 @@
     "signedInAs": "Signed in as",
     "nav": {
       "finances": "Finance",
+      "debtsWeddings": "Debts & Weddings",
       "debts": "Debts",
       "weddings": "Weddings",
-      "accounts": "Accounts",
-      "accountClouds": "Cloud",
+      "account": "Account",
+      "accounts": "Account list",
+      "accountClouds": "Account cloud",
       "other": "Other",
       "economy": "Economy",
       "secure": "Encryption",

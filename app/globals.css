@@ -429,3 +429,43 @@
     transform: none;
   }
 }
+
+/* ─────────────────────────────────────────── */
+/*  Form fields look the same in every state   */
+/* ─────────────────────────────────────────── */
+
+/* Outside of any layer, so it wins over the focus styles of daisyUI */
+input,
+textarea,
+select {
+  &:focus,
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.input,
+.textarea,
+.select {
+  &:focus,
+  &:focus-within,
+  &:open {
+    outline: none;
+    /* same shadow as the resting state */
+    box-shadow:
+      0 1px color-mix(in oklab, var(--input-color) calc(var(--depth) * 10%), #0000) inset,
+      0 -1px oklch(100% 0 0 / calc(var(--depth) * 0.1)) inset;
+  }
+
+  /* same border as the resting state, a field with an error stays red */
+  &:not(.input-error, .textarea-error, .select-error) {
+    --input-color: color-mix(in oklab, var(--color-base-content) 20%, #0000);
+  }
+
+  /* daisyUI sets this on focus only, to stop iOS from zooming in. Always on, the text does not jump. */
+  @media (pointer: coarse) {
+    @supports (-webkit-touch-callout: none) {
+      --font-size: 1rem;
+    }
+  }
+}

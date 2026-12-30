@@ -6,6 +6,7 @@ import { OrderFormData } from './OrderTable'
 
 import MyForm from '@/components/MyForm'
 import InputForm from '@/components/MyForm/Input'
+import InputDate from '@/components/MyForm/InputDate'
 import useLanguage from '@/hooks/useLanguage'
 import useCheckForm from '@/hooks/useCheckForm'
 
@@ -64,14 +65,7 @@ const OrderForm = ({ initialData, onSuccess }: Props) => {
         onChange={(v) => onChangeForm({ weight: v })}
         isRequired
       />
-      <InputForm
-        name='pickupDate'
-        label={translate('laundry.pickupDate')}
-        type='date'
-        value={form.pickupDate}
-        onChange={(v) => onChangeForm({ pickupDate: v })}
-        isRequired
-      />
+      <InputDate label={translate('laundry.pickupDate')} value={form.pickupDate} onChange={(v) => onChangeForm({ pickupDate: v })} isRequired />
 
       <div className='flex gap-2 justify-end mt-4'>
         <button type='submit' className='btn btn-primary w-full'>

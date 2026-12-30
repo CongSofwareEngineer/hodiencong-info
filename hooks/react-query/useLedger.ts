@@ -7,7 +7,7 @@ import useLanguage from '@/hooks/useLanguage'
 import useUser from '@/hooks/useUser'
 import LedgerAPI from '@/services/API/Ledger'
 import { LEDGER_ACTION, LedgerRows, LedgerWrite } from '@/types/ledger'
-import { getDebts, getWeddings } from '@/utils/ledger'
+import { getDebts, getWeddings, toSheetRecord } from '@/utils/ledger'
 import { showNotificationError, showNotificationSuccess } from '@/utils/notification'
 
 /** Loads every row once. Debts, payments, totals and filters are all computed in the browser. */
@@ -42,7 +42,7 @@ const useLedger = () => {
     setIsSaving(true)
 
     try {
-      const res = await LedgerAPI.save(write)
+      const res = await LedgerAPI.save({ ...write, record: toSheetRecord(write.record) })
       const row = res?.data
 
       if (res?.error || !row) throw new Error('Ledger not saved')

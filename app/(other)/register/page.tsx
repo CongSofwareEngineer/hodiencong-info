@@ -123,7 +123,6 @@ const RegisterPage = () => {
               label={translate('register.phone')}
               placeholder={translate('placeholder.enterNumberPhone')}
               onChange={(e) => onChangeForm({ phone: e })}
-              className='transition-all duration-300 focus-within:scale-[1.02]'
             />
 
             <InputForm
@@ -133,7 +132,6 @@ const RegisterPage = () => {
               placeholder={translate('placeholder.enterPassWord')}
               type='password'
               onChange={(e) => onChangeForm({ password: e })}
-              className='transition-all duration-300 focus-within:scale-[1.02]'
             />
 
             <InputForm
@@ -143,7 +141,6 @@ const RegisterPage = () => {
               placeholder={translate('placeholder.enterPassWord')}
               type='password'
               onChange={(e) => onChangeForm({ confirmPassword: e })}
-              className='transition-all duration-300 focus-within:scale-[1.02]'
             />
 
             <div className='flex items-center justify-between mt-1'>

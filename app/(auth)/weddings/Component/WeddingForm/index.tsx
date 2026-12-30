@@ -3,6 +3,7 @@ import { FormEvent, useState } from 'react'
 import AmountInput from '@/components/Ledger/AmountInput'
 import SelectInput from '@/components/Ledger/SelectInput'
 import InputForm from '@/components/MyForm/Input'
+import InputDate from '@/components/MyForm/InputDate'
 import useLedger from '@/hooks/react-query/useLedger'
 import useLanguage from '@/hooks/useLanguage'
 import { GIFT_METHOD, LEDGER_ACTION, LEDGER_TYPE, Wedding } from '@/types/ledger'
@@ -37,14 +38,7 @@ const WeddingForm = ({ wedding, onSuccess }: { wedding?: Wedding; onSuccess: () 
         value={form.name}
         onChange={(name) => setForm({ ...form, name })}
       />
-      <InputForm
-        isRequired
-        label={translate('weddings.form.date')}
-        max='9999-12-31'
-        type='date'
-        value={form.date}
-        onChange={(date) => setForm({ ...form, date })}
-      />
+      <InputDate isRequired label={translate('weddings.form.date')} value={form.date} onChange={(date) => setForm({ ...form, date })} />
       <AmountInput label={translate('weddings.form.amount')} value={form.amount} onChange={(amount) => setForm({ ...form, amount })} />
       <SelectInput
         label={translate('weddings.form.method')}

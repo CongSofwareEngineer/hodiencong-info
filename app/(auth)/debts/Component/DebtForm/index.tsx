@@ -2,6 +2,7 @@ import { FormEvent, useState } from 'react'
 
 import AmountInput from '@/components/Ledger/AmountInput'
 import InputForm from '@/components/MyForm/Input'
+import InputDate from '@/components/MyForm/InputDate'
 import InputAreaForm from '@/components/MyForm/InputArea'
 import useLedger from '@/hooks/react-query/useLedger'
 import useLanguage from '@/hooks/useLanguage'
@@ -38,14 +39,7 @@ const DebtForm = ({ debt, onSuccess }: { debt?: Debt; onSuccess: () => void }) =
   return (
     <form className='flex w-full flex-col gap-5' onSubmit={handleSubmit}>
       <InputForm isRequired label={translate('debts.form.name')} maxLength={200} value={form.name} onChange={(name) => setForm({ ...form, name })} />
-      <InputForm
-        isRequired
-        label={translate('debts.form.date')}
-        max='9999-12-31'
-        type='date'
-        value={form.date}
-        onChange={(date) => setForm({ ...form, date })}
-      />
+      <InputDate isRequired label={translate('debts.form.date')} value={form.date} onChange={(date) => setForm({ ...form, date })} />
       <AmountInput label={translate('debts.form.amount')} value={form.amount} onChange={(amount) => setForm({ ...form, amount })} />
       <InputAreaForm label={translate('debts.form.note')} maxLength={1000} value={form.note} onChange={(note) => setForm({ ...form, note })} />
       <button className='btn btn-primary w-full' disabled={isSaving} type='submit'>

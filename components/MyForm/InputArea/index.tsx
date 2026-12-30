@@ -18,7 +18,7 @@ const InputAreaForm = ({ label, row, errorMessage, showCount, isRequired, isInva
   return (
     <fieldset className={cn('fieldset w-full py-0', className)}>
       {label && (
-        <legend className='fieldset-legend pb-1 text-sm font-medium'>
+        <legend className='fieldset-legend mb-0 pb-1.5 text-sm font-medium'>
           {label}
           {isRequired && <span className='text-error'>*</span>}
         </legend>

@@ -1,9 +1,15 @@
 import { Debt, DEBT_STATUS, DebtPayment, LEDGER_ACTION, LEDGER_TYPE, LedgerRow, LedgerRows, Wedding } from '@/types/ledger'
 
-/** VND has no decimals, so "3.000.000" typed by hand in the sheet is read too. */
+// The sheet keeps amounts in thousands: 300 is 300.000đ. Everywhere else in the app they are full VND.
+const SHEET_AMOUNT_UNIT = 1000
+
 export const onlyDigits = (value: string) => value.replace(/\D/g, '')
 
-const toAmount = (value: string) => Number(onlyDigits(value))
+const toAmount = (value: string) => Number(onlyDigits(value)) * SHEET_AMOUNT_UNIT
+
+/** The opposite of toAmount, for a record about to be saved. A delete has no amount. */
+export const toSheetRecord = <T extends Record<string, string>>(record: T): T =>
+  record.amount ? { ...record, amount: String(Number(record.amount) / SHEET_AMOUNT_UNIT) } : record
 
 /** The sheet keeps the whole history: the newest row of each _id wins, unless it says deleted. */
 const getCurrentRows = (rows: LedgerRow[]) => {
@@ -71,5 +77,7 @@ export const formatVnd = (value: number) => `${formatAmount(value)}đ`
 /** 2026-12-29 -> 29/12/2026 */
 export const formatDate = (date: string) => (/^\d{4}-\d{2}-\d{2}$/.test(date) ? date.split('-').reverse().join('/') : date)
 
-/** Today in the time zone of the user, as expected by <input type='date'> */
-export const getToday = () => new Date().toLocaleDateString('en-CA')
+/** yyyy-mm-dd in the time zone of the user */
+export const toDateValue = (date: Date) => date.toLocaleDateString('en-CA')
+
+export const getToday = () => toDateValue(new Date())
